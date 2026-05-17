@@ -1,0 +1,34 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local databases
+*.duckdb
+*.db
+*.sqlite
+*.sqlite3
+
+
+# Raw source data
+mimic原始数据/
+
+
+# Large binary research assets
+*.joblib
+
+

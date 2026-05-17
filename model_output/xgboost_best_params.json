@@ -1,0 +1,15 @@
+{
+  "best_params": {
+    "model__subsample": 0.8,
+    "model__reg_lambda": 3,
+    "model__n_estimators": 200,
+    "model__min_child_weight": 3,
+    "model__max_depth": 4,
+    "model__learning_rate": 0.05,
+    "model__gamma": 0.0,
+    "model__colsample_bytree": 0.6
+  },
+  "best_cv_roc_auc": 0.8258590354660619,
+  "best_cv_pr_auc": 0.8288309068893549,
+  "best_cv_accuracy": 0.7436361811231105
+}
