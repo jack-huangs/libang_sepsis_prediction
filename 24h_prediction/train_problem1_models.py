@@ -32,18 +32,30 @@ from xgboost import XGBClassifier
 
 
 # 输入数据路径：这里读取的是 compact 版训练数据集。
-DATA_PATH = Path(
-    "/home/jack/妗岄潰/libang_medical/algo/problem1_output/datasets/24h_early_warning_dataset_compact.csv"
-)
+DATA_PATH = Path(__file__).resolve().parent / "24_data" / "datasets" / "24h_data_compact.csv"
 
 # 输出目录：训练得到的模型、评估结果、图片、summary 都会保存在这里。
-OUTPUT_DIR = Path("/home/jack/妗岄潰/libang_medical/algo/problem1_model_output")
+OUTPUT_DIR = Path(__file__).resolve().parent / "model_output_v2"
 
 # 这些是训练过程中的一些固定参数。
 RANDOM_STATE = 42
 DEFAULT_THRESHOLD = 0.5
 CV_FOLDS = 5
 XGB_SEARCH_ITER = 20
+
+# 是否删除所有 _missing 标记列。
+# 设为 True 时：去掉 sbp_missing_6h, sodium_missing_24h 等 19 个缺失标记列，
+#             缺失值完全依赖 SimpleImputer（中位数/众数）填补。
+# 设为 False 时：保留缺失标记列，模型可以利用"是否缺失"这一信息。
+DROP_MISSING_FLAGS = True
+
+# 额外排除的特征列（不参与训练）。
+# 这些列会在构建特征表时直接丢弃。
+DROP_EXTRA_COLS = [
+    "admission_type",
+    "first_careunit",
+    "gcs_unable_flag_6h",
+]
 
 # 目标列和不参与训练的标识列。
 TARGET_COL = "label"
@@ -63,6 +75,25 @@ def build_feature_table(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
     # 训练时不要把 ID 列和标签列喂给模型。
     features = df.drop(columns=ID_COLS + [TARGET_COL]).copy()
     target = df[TARGET_COL].astype(int).copy()
+
+    # GCS 无法评分时（镇静/插管等），实际意识水平比记录值更低，
+    # 将 gcs_latest_6h 减去 2 分作为惩罚。
+    if "gcs_unable_flag_6h" in features.columns and "gcs_latest_6h" in features.columns:
+        mask = features["gcs_unable_flag_6h"] == 1
+        features.loc[mask, "gcs_latest_6h"] = features.loc[mask, "gcs_latest_6h"] - 2
+
+    # 如果开启了 DROP_MISSING_FLAGS，去掉所有 _missing 列。
+    # 缺失值将在后续 Pipeline 中由 SimpleImputer 统一用中位数/众数填补。
+    if DROP_MISSING_FLAGS:
+        missing_cols = [c for c in features.columns if "_missing" in c]
+        if missing_cols:
+            features = features.drop(columns=missing_cols)
+
+    # 去掉 DROP_EXTRA_COLS 中指定的列（如 admission_type, first_careunit 等）。
+    extra_drop = [c for c in DROP_EXTRA_COLS if c in features.columns]
+    if extra_drop:
+        features = features.drop(columns=extra_drop)
+
     return features, target
 
 
@@ -391,6 +422,7 @@ def main() -> None:
         "dataset": str(DATA_PATH),
         "n_rows": int(len(df)),
         "n_features_before_encoding": int(X.shape[1]),
+        "drop_missing_flags": DROP_MISSING_FLAGS,
         "split": {
             "train_rows": int(len(X_train)),
             "test_rows": int(len(X_test)),

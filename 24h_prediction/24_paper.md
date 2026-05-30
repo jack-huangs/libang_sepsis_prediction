@@ -280,15 +280,15 @@ _图4 调参后 XGBoost 的 ROC 曲线与 PR 曲线，反映模型整体排序�
 
 `resp_rate_latest_6h`、`urine_output_24h` 等变量反映了患者在脓毒症发生前的呼吸代偿和液体管理状态。
 
-![图5 最优模型特征重要性 Top 15](problem1_model_output/paper_figures/figure_5_feature_importance_top15.png)
+![图5 最优模型特征重要性 Top 15](model_output/paper_figures/figure_5_feature_importance_top15.png)
 
 _图5 调参后 XGBoost 的前 15 个重要特征。_
 
-![图6 关键连续特征分布](problem1_model_output/paper_figures/figure_6_key_continuous_features.png)
+![图6 关键连续特征分布](model_output/paper_figures/figure_6_key_continuous_features.png)
 
 _图6 两类样本在 GCS、呼吸频率、BUN 和 24 小时尿量等关键连续特征上的分布差异。_
 
-![图7 关键二元与缺失特征比例](problem1_model_output/paper_figures/figure_7_binary_feature_rates.png)
+![图7 关键二元与缺失特征比例](model_output/paper_figures/figure_7_binary_feature_rates.png)
 
 _图7 两类样本在有创通气、GCS 无法评分标记及部分实验室缺失标记上的比例差异。_
 

@@ -12,12 +12,12 @@ import pandas as pd
 # 这里定义这个脚本会用到的输入和输出路径。
 # 这个脚本不负责从原始 MIMIC 数据里重新提取特征，
 # 它只是从已经做好的 full 数据集中挑出一部分核心列。
-OUTPUT_ROOT = Path("/home/jack/妗岄潰/libang_medical/algo/problem1_output")
+OUTPUT_ROOT = Path(__file__).resolve().parent / "24_data"
 DATASET_DIR = OUTPUT_ROOT / "datasets"
 METADATA_DIR = OUTPUT_ROOT / "metadata"
-FULL_DATASET = DATASET_DIR / "24h_early_warning_dataset_full.csv"
-COMPACT_DATASET = DATASET_DIR / "24h_early_warning_dataset_compact.csv"
-COMPACT_SUMMARY = METADATA_DIR / "24h_early_warning_dataset_compact_summary.json"
+FULL_DATASET = DATASET_DIR / "24h_data_full.csv"
+COMPACT_DATASET = DATASET_DIR / "24h_data_compact.csv"
+COMPACT_SUMMARY = METADATA_DIR / "24h_data_compact.json"
 
 
 COMPACT_COLUMNS = [

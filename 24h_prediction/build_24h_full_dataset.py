@@ -19,16 +19,16 @@ import pandas as pd
 
 
 # 基础路径配置：
-# BASE_DIR 是作者本机上的总目录；
+# BASE_DIR 是项目根目录；
 # MIMIC_IV_DIR 指向原始 MIMIC-IV 数据；
 # SEPSIS_POSITIVE_CSV 指向提前生成好的 sepsis 阳性患者表；
 # OUTPUT_ROOT 是本脚本输出结果的目录。
-BASE_DIR = Path("/home/jack/妗岄潰/libang_medical")
-MIMIC_IV_DIR = BASE_DIR / "mimic-iv-3.1"
+BASE_DIR = Path(__file__).resolve().parent
+MIMIC_IV_DIR = BASE_DIR / "mimic原始数据" / "mimic-iv-3.1"
 SEPSIS_POSITIVE_CSV = (
     BASE_DIR / "sepsisData-mimic-iv" / "output" / "sepsis3_patients.csv"
 )
-OUTPUT_ROOT = BASE_DIR / "algo" / "problem1_output"
+OUTPUT_ROOT = BASE_DIR / "24_data"
 DATASET_DIR = OUTPUT_ROOT / "datasets"
 INTERMEDIATE_DIR = OUTPUT_ROOT / "intermediate"
 LABEL_DIR = INTERMEDIATE_DIR / "labels"
@@ -42,8 +42,8 @@ LAB_FEATURES_PATH = FEATURE_DIR / "24h_lab_features.csv"
 URINE_FEATURES_PATH = FEATURE_DIR / "24h_urine_features.csv"
 VENTILATION_FEATURES_PATH = FEATURE_DIR / "24h_ventilation_features.csv"
 CHARLSON_FEATURES_PATH = FEATURE_DIR / "24h_charlson_features.csv"
-FULL_DATASET_PATH = DATASET_DIR / "24h_early_warning_dataset_full.csv"
-FULL_SUMMARY_PATH = METADATA_DIR / "24h_early_warning_dataset_full_summary.json"
+FULL_DATASET_PATH = DATASET_DIR / "24h_data_full.csv"
+FULL_SUMMARY_PATH = METADATA_DIR / "24h_dataset_full.json"
 
 # 任务设定：
 # 观测窗 = prediction_time 前 6 小时

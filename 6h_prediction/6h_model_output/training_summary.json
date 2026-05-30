@@ -1,0 +1,94 @@
+{
+  "dataset": "C:\\Users\\haung\\Desktop\\spesis_prediction\\6h_prediction\\6h_data\\datasets\\6h_data_compact.csv",
+  "n_rows": 8400,
+  "n_features_before_encoding": 22,
+  "drop_missing_flags": true,
+  "prediction_horizon_hours": 6,
+  "split": {
+    "train_rows": 6720,
+    "test_rows": 1680
+  },
+  "models": {
+    "logistic_regression": {
+      "test_metrics": {
+        "roc_auc": 0.7505229591836735,
+        "pr_auc": 0.7527971714876522,
+        "accuracy": 0.6863095238095238,
+        "precision": 0.7045751633986929,
+        "recall": 0.6416666666666667,
+        "f1": 0.6716510903426791,
+        "tn": 614,
+        "fp": 226,
+        "fn": 301,
+        "tp": 539,
+        "threshold": 0.5
+      }
+    },
+    "random_forest": {
+      "test_metrics": {
+        "roc_auc": 0.7921130952380953,
+        "pr_auc": 0.7974199489389846,
+        "accuracy": 0.7202380952380952,
+        "precision": 0.7506775067750677,
+        "recall": 0.6595238095238095,
+        "f1": 0.7021546261089987,
+        "tn": 656,
+        "fp": 184,
+        "fn": 286,
+        "tp": 554,
+        "threshold": 0.5
+      }
+    },
+    "xgboost_tuned_cv": {
+      "test_metrics": {
+        "roc_auc": 0.7960728458049886,
+        "pr_auc": 0.7976826413575421,
+        "accuracy": 0.7220238095238095,
+        "precision": 0.7351828499369483,
+        "recall": 0.694047619047619,
+        "f1": 0.7140232700551132,
+        "tn": 630,
+        "fp": 210,
+        "fn": 257,
+        "tp": 583,
+        "threshold": 0.5
+      },
+      "cv_summary": {
+        "best_params": {
+          "model__subsample": 0.7,
+          "model__reg_lambda": 3,
+          "model__n_estimators": 200,
+          "model__min_child_weight": 3,
+          "model__max_depth": 6,
+          "model__learning_rate": 0.03,
+          "model__gamma": 0.3,
+          "model__colsample_bytree": 0.6
+        },
+        "best_cv_roc_auc": 0.7723072562358277,
+        "best_cv_pr_auc": 0.7763923579793508,
+        "best_cv_accuracy": 0.70625
+      }
+    }
+  },
+  "best_model": "xgboost_tuned_cv",
+  "best_model_threshold": 0.5,
+  "threshold_policy": "fixed_0.5_no_validation_set",
+  "xgboost_cv": {
+    "folds": 5,
+    "search_iterations": 20,
+    "refit_metric": "roc_auc",
+    "best_params": {
+      "model__subsample": 0.7,
+      "model__reg_lambda": 3,
+      "model__n_estimators": 200,
+      "model__min_child_weight": 3,
+      "model__max_depth": 6,
+      "model__learning_rate": 0.03,
+      "model__gamma": 0.3,
+      "model__colsample_bytree": 0.6
+    },
+    "best_cv_roc_auc": 0.7723072562358277,
+    "best_cv_pr_auc": 0.7763923579793508,
+    "best_cv_accuracy": 0.70625
+  }
+}

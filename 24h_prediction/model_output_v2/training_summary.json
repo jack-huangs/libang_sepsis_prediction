@@ -1,0 +1,93 @@
+{
+  "dataset": "C:\\Users\\haung\\Desktop\\spesis_prediction\\24_data\\datasets\\24h_data_compact.csv",
+  "n_rows": 4320,
+  "n_features_before_encoding": 22,
+  "drop_missing_flags": true,
+  "split": {
+    "train_rows": 3456,
+    "test_rows": 864
+  },
+  "models": {
+    "logistic_regression": {
+      "test_metrics": {
+        "roc_auc": 0.7946727109053499,
+        "pr_auc": 0.7941807225688353,
+        "accuracy": 0.7222222222222222,
+        "precision": 0.7352941176470589,
+        "recall": 0.6944444444444444,
+        "f1": 0.7142857142857143,
+        "tn": 324,
+        "fp": 108,
+        "fn": 132,
+        "tp": 300,
+        "threshold": 0.5
+      }
+    },
+    "random_forest": {
+      "test_metrics": {
+        "roc_auc": 0.8295181755829905,
+        "pr_auc": 0.8363604982479815,
+        "accuracy": 0.7349537037037037,
+        "precision": 0.7422434367541766,
+        "recall": 0.7199074074074074,
+        "f1": 0.7309048178613397,
+        "tn": 324,
+        "fp": 108,
+        "fn": 121,
+        "tp": 311,
+        "threshold": 0.5
+      }
+    },
+    "xgboost_tuned_cv": {
+      "test_metrics": {
+        "roc_auc": 0.8389703360768177,
+        "pr_auc": 0.8368004234425422,
+        "accuracy": 0.7546296296296297,
+        "precision": 0.7619047619047619,
+        "recall": 0.7407407407407407,
+        "f1": 0.7511737089201878,
+        "tn": 332,
+        "fp": 100,
+        "fn": 112,
+        "tp": 320,
+        "threshold": 0.5
+      },
+      "cv_summary": {
+        "best_params": {
+          "model__subsample": 0.9,
+          "model__reg_lambda": 1,
+          "model__n_estimators": 500,
+          "model__min_child_weight": 3,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.03,
+          "model__gamma": 0.0,
+          "model__colsample_bytree": 1.0
+        },
+        "best_cv_roc_auc": 0.8132320307820295,
+        "best_cv_pr_auc": 0.8186414310396615,
+        "best_cv_accuracy": 0.7326451569728047
+      }
+    }
+  },
+  "best_model": "xgboost_tuned_cv",
+  "best_model_threshold": 0.5,
+  "threshold_policy": "fixed_0.5_no_validation_set",
+  "xgboost_cv": {
+    "folds": 5,
+    "search_iterations": 20,
+    "refit_metric": "roc_auc",
+    "best_params": {
+      "model__subsample": 0.9,
+      "model__reg_lambda": 1,
+      "model__n_estimators": 500,
+      "model__min_child_weight": 3,
+      "model__max_depth": 3,
+      "model__learning_rate": 0.03,
+      "model__gamma": 0.0,
+      "model__colsample_bytree": 1.0
+    },
+    "best_cv_roc_auc": 0.8132320307820295,
+    "best_cv_pr_auc": 0.8186414310396615,
+    "best_cv_accuracy": 0.7326451569728047
+  }
+}
